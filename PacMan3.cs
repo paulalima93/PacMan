@@ -7,10 +7,10 @@ public class PacMan : MonoBehaviour
     public float speed = 0.4f;
 
     private Vector2 dest = Vector2.zero;
-    private Vector2 currentDir = Vector2.zero; // Dire��o atual do movimento
-    private Vector2 nextDir = Vector2.zero;    // Pr�xima dire��o que o jogador pediu
+    private Vector2 currentDir = Vector2.zero; // Direção atual do movimento
+    private Vector2 nextDir = Vector2.zero;    // Proxima direção que o jogador pediu
     private Rigidbody2D rb;
-    private Collider2D myCollider; // Para n�o colidir com o pr�prio raio
+    private Collider2D myCollider; // Para nao colidir com o proprio raio
 
     void Start()
     {
@@ -21,11 +21,8 @@ public class PacMan : MonoBehaviour
 
     void Update()
     {
-        // Input para definir a PR�XIMA dire��o desejada
-        if (Input.GetKeyDown(KeyCode.UpArrow)) nextDir = Vector2.up;
-        if (Input.GetKeyDown(KeyCode.DownArrow)) nextDir = Vector2.down;
-        if (Input.GetKeyDown(KeyCode.RightArrow)) nextDir = Vector2.right;
-        if (Input.GetKeyDown(KeyCode.LeftArrow)) nextDir = Vector2.left;
+        // Input para definir a PROXIMA direçãoo desejada
+        
     }
 
     void FixedUpdate()
@@ -52,10 +49,8 @@ public class PacMan : MonoBehaviour
             // Se n�o for v�lido (parede), ele simplesmente n�o atualiza o 'dest' e para.
         }
 
-        // Anima��o
-        Vector2 dir = (dest - (Vector2)transform.position).normalized;
-        GetComponent<Animator>().SetFloat("dirX", dir.x);
-        GetComponent<Animator>().SetFloat("dirY", dir.y);
+        // Animação
+
     }
 
     bool Valid(Vector2 dir)
@@ -70,10 +65,10 @@ public class PacMan : MonoBehaviour
         if (hit.collider != null)
         {
 
-            // Se bateu no pr�prio Pacman (o caminho est� livre at� chegar em mim) -> OK
+            // Se bateu no próprio Pacman (o caminho est� livre at� chegar em mim) -> OK
             if (hit.collider == myCollider) return true;
 
-            // Se bateu em algo que � Trigger (moeda, fruta, portal) -> OK
+            // Se bateu em algo que é Trigger (moeda, fruta, portal) -> OK
             if (hit.collider.isTrigger) return true;
 
             // Se bateu em algo s�lido que N�O � trigger (Parede) -> BLOQUEIA
@@ -83,4 +78,5 @@ public class PacMan : MonoBehaviour
         // Se por acaso n�o bateu em nada (raro, mas seguro retornar true)
         return true;
     }
+
 }
